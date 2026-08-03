@@ -1,0 +1,6 @@
+{
+  "AmortizacionPorHora": 0.10,
+  "LuzPorHora": 0.03,
+  "MantenimientoPorHora": 0.05,
+  "FilamentoPorGramo": 0.02
+}
