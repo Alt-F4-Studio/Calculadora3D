@@ -6,27 +6,34 @@
 
 ## 📌 Características
 
-* Cálculo de costes de impresión basados en el consumo de filamento (gramos) y tiempo de uso de la máquina.
-* Estimación rápida para usuarios y aficionados a la impresión 3D.
-* Interfaz sencilla y optimizada.
+* **Cálculo de costes de impresión:** Basado en el consumo de filamento (gramos), tiempo de máquina, tarifa eléctrica, mantenimiento y amortización.
+* **Cálculo por lotes (Coste por pieza):** Permite desglosar el coste unitario real cuando se imprimen varias piezas en una misma bandeja.
+* **Ajustes personalizados:** Configuración de costes horarios y tarifa por gramo totalmente editables.
+* Interfaz sencilla, limpia y optimizada para el flujo de trabajo diario.
 
 ---
 
 ## 📝 Historial de Cambios (Changelog)
 
-### 🚀 [v1.0.0] - Versión Inicial
+### 🚀 [v0.0.2] - Multi-Pieza y Cálculo por Lotes
 * **Novedades:**
-  * Licitación de la primera versión funcional de la calculadora.
-  * Cálculo básico de costes según peso de filamento y tiempo de impresión.
+  * Añadida la función para indicar la **cantidad de piezas** impresas en la misma placa.
+  * Cálculo automático del **Coste por Pieza (unitario)** en paralelo al Coste Total de Producción.
+  * Ajustes de UI para mostrar de forma diferenciada el gasto global de la placa frente al de cada unidad.
+
+### 📦 [v0.0.1] - Versión Inicial
+* **Novedades:**
+  * Primera versión funcional de la calculadora.
+  * Cálculo básico de costes según peso de filamento, tiempo de impresión, electricidad, mantenimiento y amortización.
+  * Panel de configuración para guardar tarifas personalizadas.
   * Interfaz de usuario intuitiva desarrollada en C#.
 
 ---
 
 ## 🚀 Requisitos e Instalación
 
-1. Extrae el archivo `.zip`.
-2. Ejecuta directamente `Calculadora3D.exe`.
-
+1. Descarga y extrae el archivo `.zip` de la última *Release*.
+2. Ejecuta directamente `Calculadora3D.exe` (no requiere instalación previa).
 
 ---
 
