@@ -14,7 +14,7 @@ namespace Calculadora3D
                 if (File.Exists(RutaConfiguracion))
                 {
                     string json = File.ReadAllText(RutaConfiguracion);
-                    var opciones = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+                    var opciones = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                     var config = JsonSerializer.Deserialize<ConfiguracionJson>(json, opciones);
 
                     if (config != null)

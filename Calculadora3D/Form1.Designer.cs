@@ -253,22 +253,22 @@
         {
             try
             {
-                // Usar cultura española para parsear números con coma
+                // Cultura española para la cantidad de piezas
                 var cultureInfo = new System.Globalization.CultureInfo("es-ES");
 
-                if (!decimal.TryParse(txtHoras.Text, System.Globalization.NumberStyles.Number, cultureInfo, out decimal horas))
+                if (!Numeros.TryLeer(txtHoras.Text, out decimal horas))
                 {
                     MessageBox.Show("Por favor, ingresa un valor válido para las horas.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (!decimal.TryParse(txtMinutos.Text, System.Globalization.NumberStyles.Number, cultureInfo, out decimal minutos))
+                if (!Numeros.TryLeer(txtMinutos.Text, out decimal minutos))
                 {
                     MessageBox.Show("Por favor, ingresa un valor válido para los minutos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (!decimal.TryParse(txtGramos.Text, System.Globalization.NumberStyles.Number, cultureInfo, out decimal gramos))
+                if (!Numeros.TryLeer(txtGramos.Text, out decimal gramos))
                 {
                     MessageBox.Show("Por favor, ingresa un valor válido para los gramos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -284,16 +284,16 @@
 
                 var resultado = calculadora.Calcular(horasTotales, gramos);
 
-                lblAmortizacionValor.Text = $"({calculadora.AmortizacionPorHora:F2} €/h)";
+                lblAmortizacionValor.Text = $"({Numeros.FormatearTarifa(calculadora.AmortizacionPorHora)} €/h)";
                 lblAmortizacionTotal.Text = $"{resultado.CostoAmortizacion:F2} €";
 
-                lblLuzValor.Text = $"({calculadora.LuzPorHora:F2} €/h)";
+                lblLuzValor.Text = $"({Numeros.FormatearTarifa(calculadora.LuzPorHora)} €/h)";
                 lblLuzTotal.Text = $"{resultado.CostoLuz:F2} €";
 
-                lblMantenimientoValor.Text = $"({calculadora.MantenimientoPorHora:F2} €/h)";
+                lblMantenimientoValor.Text = $"({Numeros.FormatearTarifa(calculadora.MantenimientoPorHora)} €/h)";
                 lblMantenimientoTotal.Text = $"{resultado.CostoMantenimiento:F2} €";
 
-                lblFilamentoValor.Text = $"({calculadora.FilamentoPorGramo:F2} €/g)";
+                lblFilamentoValor.Text = $"({Numeros.FormatearTarifa(calculadora.FilamentoPorGramo)} €/g)";
                 lblFilamentoTotal.Text = $"{resultado.CostoFilamento:F2} €";
 
                 // Coste Total (bruto de toda la impresión)

@@ -13,22 +13,25 @@ namespace Calculadora3D
 
         private void CargarValores()
         {
-            txtAmortizacion.Text = calculadora.AmortizacionPorHora.ToString("F2");
-            txtLuz.Text = calculadora.LuzPorHora.ToString("F2");
-            txtMantenimiento.Text = calculadora.MantenimientoPorHora.ToString("F2");
-            txtFilamento.Text = calculadora.FilamentoPorGramo.ToString("F2");
+            txtAmortizacion.Text = Numeros.FormatearTarifa(calculadora.AmortizacionPorHora);
+            txtLuz.Text = Numeros.FormatearTarifa(calculadora.LuzPorHora);
+            txtMantenimiento.Text = Numeros.FormatearTarifa(calculadora.MantenimientoPorHora);
+            txtFilamento.Text = Numeros.FormatearTarifa(calculadora.FilamentoPorGramo);
         }
 
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
             if (ValidarCampos())
             {
-                var cultureInfo = new System.Globalization.CultureInfo("es-ES");
+                Numeros.TryLeer(txtAmortizacion.Text, out decimal amortizacionPorHora);
+                Numeros.TryLeer(txtLuz.Text, out decimal luzPorHora);
+                Numeros.TryLeer(txtMantenimiento.Text, out decimal mantenimientoPorHora);
+                Numeros.TryLeer(txtFilamento.Text, out decimal filamentoPorGramo);
 
-                calculadora.AmortizacionPorHora = decimal.Parse(txtAmortizacion.Text, cultureInfo);
-                calculadora.LuzPorHora = decimal.Parse(txtLuz.Text, cultureInfo);
-                calculadora.MantenimientoPorHora = decimal.Parse(txtMantenimiento.Text, cultureInfo);
-                calculadora.FilamentoPorGramo = decimal.Parse(txtFilamento.Text, cultureInfo);
+                calculadora.AmortizacionPorHora = amortizacionPorHora;
+                calculadora.LuzPorHora = luzPorHora;
+                calculadora.MantenimientoPorHora = mantenimientoPorHora;
+                calculadora.FilamentoPorGramo = filamentoPorGramo;
 
                 GestorConfiguracion.GuardarConfiguracion(calculadora);
                 MessageBox.Show("Configuración guardada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -45,30 +48,28 @@ namespace Calculadora3D
 
         private bool ValidarCampos()
         {
-            var cultureInfo = new System.Globalization.CultureInfo("es-ES");
-
-            if (!decimal.TryParse(txtAmortizacion.Text, System.Globalization.NumberStyles.Number, cultureInfo, out _))
+            if (!Numeros.TryLeer(txtAmortizacion.Text, out _))
             {
                 MessageBox.Show("El valor de Amortización no es válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAmortizacion.Focus();
                 return false;
             }
 
-            if (!decimal.TryParse(txtLuz.Text, System.Globalization.NumberStyles.Number, cultureInfo, out _))
+            if (!Numeros.TryLeer(txtLuz.Text, out _))
             {
                 MessageBox.Show("El valor de Luz no es válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtLuz.Focus();
                 return false;
             }
 
-            if (!decimal.TryParse(txtMantenimiento.Text, System.Globalization.NumberStyles.Number, cultureInfo, out _))
+            if (!Numeros.TryLeer(txtMantenimiento.Text, out _))
             {
                 MessageBox.Show("El valor de Mantenimiento no es válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtMantenimiento.Focus();
                 return false;
             }
 
-            if (!decimal.TryParse(txtFilamento.Text, System.Globalization.NumberStyles.Number, cultureInfo, out _))
+            if (!Numeros.TryLeer(txtFilamento.Text, out _))
             {
                 MessageBox.Show("El valor de Filamento no es válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtFilamento.Focus();
