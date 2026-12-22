@@ -1,0 +1,4 @@
+# Archivos generados por la compilación y por Visual Studio
+bin/
+obj/
+.vs/

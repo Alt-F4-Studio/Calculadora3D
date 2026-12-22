@@ -1,5 +1,0 @@
-C:\Users\isatu\Desktop\calculadora\Calculadora3D.exe
-C:\Users\isatu\Desktop\calculadora\Calculadora3D.dll
-C:\Users\isatu\Desktop\calculadora\Calculadora3D.deps.json
-C:\Users\isatu\Desktop\calculadora\Calculadora3D.runtimeconfig.json
-C:\Users\isatu\Desktop\calculadora\Calculadora3D.pdb
