@@ -8,7 +8,7 @@ Responder y escribir los mensajes de commit en español.
 El proyecto está en la subcarpeta `Calculadora3D/`:
 
 - `CalculadoraCostes.cs`: fórmulas y tarifas por defecto.
-- `GestorConfiguracion.cs`: carga y guarda `config.json` en `%AppData%\Calculadora3D\`. Si no existe, lo migra desde la carpeta del `.exe`.
+- `GestorConfiguracion.cs`: carga y guarda `config.json` en `%AppData%\Altf4-Studio\Calculadora3D\` (las apps de Altf4-Studio guardan sus datos en `%AppData%\Altf4-Studio\<App>\`). Si no existe, lo migra desde la carpeta del `.exe`.
 - `Numeros.cs`: lectura de decimales y formato de tarifas.
 - `Form1.cs` y `Form1.Designer.cs`: ventana principal. El cálculo está en `Form1.cs` y se actualiza mientras se escribe.
 - `FormConfiguracion.cs`: ventana de tarifas, con la interfaz creada a mano en el mismo archivo.
@@ -28,7 +28,7 @@ dotnet publish "Calculadora3D\Calculadora3D.csproj" -c Release -o "C:\Users\isat
 ```
 
 - La publicación depende del framework: el PC de destino necesita .NET 10 Desktop Runtime.
-- Las tarifas reales del usuario están en `%AppData%\Calculadora3D\config.json` (o todavía en esa carpeta, si no se ha abierto la versión nueva). No sobrescribirlas ni borrarlas.
+- Las tarifas reales del usuario están en `%AppData%\Altf4-Studio\Calculadora3D\config.json` (o todavía en esa carpeta, si no se ha abierto la versión nueva). No sobrescribirlas ni borrarlas.
 - Cerrar la app antes de publicar para que el `.exe` no esté bloqueado.
 
 ## Decimales

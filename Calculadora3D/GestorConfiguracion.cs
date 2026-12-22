@@ -5,7 +5,7 @@ namespace Calculadora3D
     public class GestorConfiguracion
     {
         private static readonly string RutaConfiguracion = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Calculadora3D", "config.json");
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Altf4-Studio", "Calculadora3D", "config.json");
 
         // Hasta ahora se guardaba junto al .exe; se lee de ahí si aún no existe en %AppData%.
         private static readonly string RutaAnterior = Path.Combine(
