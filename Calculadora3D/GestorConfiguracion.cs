@@ -5,27 +5,41 @@ namespace Calculadora3D
     public class GestorConfiguracion
     {
         private static readonly string RutaConfiguracion = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Calculadora3D", "config.json");
+
+        // Hasta ahora se guardaba junto al .exe; se lee de ahí si aún no existe en %AppData%.
+        private static readonly string RutaAnterior = Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory, "config.json");
 
         public static CalculadoraCostes CargarConfiguracion()
         {
             try
             {
-                if (File.Exists(RutaConfiguracion))
+                bool migrar = !File.Exists(RutaConfiguracion);
+                string ruta = migrar ? RutaAnterior : RutaConfiguracion;
+
+                if (File.Exists(ruta))
                 {
-                    string json = File.ReadAllText(RutaConfiguracion);
+                    string json = File.ReadAllText(ruta);
                     var opciones = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                     var config = JsonSerializer.Deserialize<ConfiguracionJson>(json, opciones);
 
                     if (config != null)
                     {
-                        return new CalculadoraCostes
+                        var calculadora = new CalculadoraCostes
                         {
                             AmortizacionPorHora = (decimal)config.AmortizacionPorHora,
                             LuzPorHora = (decimal)config.LuzPorHora,
                             MantenimientoPorHora = (decimal)config.MantenimientoPorHora,
                             FilamentoPorGramo = (decimal)config.FilamentoPorGramo
                         };
+
+                        if (migrar)
+                        {
+                            GuardarConfiguracion(calculadora);
+                        }
+
+                        return calculadora;
                     }
                 }
             }
@@ -56,6 +70,7 @@ namespace Calculadora3D
                 };
 
                 string json = JsonSerializer.Serialize(config, opciones);
+                Directory.CreateDirectory(Path.GetDirectoryName(RutaConfiguracion)!);
                 File.WriteAllText(RutaConfiguracion, json);
             }
             catch (Exception ex)

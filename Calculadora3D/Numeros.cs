@@ -7,11 +7,11 @@ namespace Calculadora3D
         private static readonly CultureInfo Cultura = new CultureInfo("es-ES");
 
         // Acepta coma o punto como separador decimal. No admite separador de miles,
-        // para que "31.42" nunca se interprete como 3142.
+        // para que "31.42" nunca se interprete como 3142. Tampoco admite negativos.
         public static bool TryLeer(string texto, out decimal valor)
         {
             const NumberStyles estilo = NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite |
-                                        NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+                                        NumberStyles.AllowDecimalPoint;
 
             return decimal.TryParse(texto.Replace('.', ','), estilo, Cultura, out valor);
         }

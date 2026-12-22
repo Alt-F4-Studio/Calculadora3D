@@ -63,7 +63,6 @@
             txtHoras = new TextBox();
             txtHoras.Location = new Point(160, 100);
             txtHoras.Size = new Size(50, 25);
-            txtHoras.Text = "4";
             Controls.Add(txtHoras);
             Label lblH = new Label();
             lblH.Text = "h";
@@ -74,7 +73,6 @@
             txtMinutos = new TextBox();
             txtMinutos.Location = new Point(240, 100);
             txtMinutos.Size = new Size(50, 25);
-            txtMinutos.Text = "09";
             Controls.Add(txtMinutos);
             Label lblMin = new Label();
             lblMin.Text = "min";
@@ -90,7 +88,6 @@
             txtGramos = new TextBox();
             txtGramos.Location = new Point(600, 100);
             txtGramos.Size = new Size(80, 25);
-            txtGramos.Text = "31,42";
             Controls.Add(txtGramos);
             // Cantidad de Piezas
             Label lblCantidad = new Label();
@@ -248,66 +245,6 @@
         private Label lblFilamentoTotal;
         private Label lblCostoTotal;
         private Label lblCostoPorPieza;
-
-        private void BtnCalcular_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                // Cultura española para la cantidad de piezas
-                var cultureInfo = new System.Globalization.CultureInfo("es-ES");
-
-                if (!Numeros.TryLeer(txtHoras.Text, out decimal horas))
-                {
-                    MessageBox.Show("Por favor, ingresa un valor válido para las horas.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                if (!Numeros.TryLeer(txtMinutos.Text, out decimal minutos))
-                {
-                    MessageBox.Show("Por favor, ingresa un valor válido para los minutos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                if (!Numeros.TryLeer(txtGramos.Text, out decimal gramos))
-                {
-                    MessageBox.Show("Por favor, ingresa un valor válido para los gramos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                if (!int.TryParse(txtCantidadPiezas.Text, System.Globalization.NumberStyles.Number, cultureInfo, out int cantidadPiezas) || cantidadPiezas <= 0)
-                {
-                    MessageBox.Show("Por favor, ingresa una cantidad válida de piezas (mayor a 0).", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                decimal horasTotales = horas + (minutos / 60m);
-
-                var resultado = calculadora.Calcular(horasTotales, gramos);
-
-                lblAmortizacionValor.Text = $"({Numeros.FormatearTarifa(calculadora.AmortizacionPorHora)} €/h)";
-                lblAmortizacionTotal.Text = $"{resultado.CostoAmortizacion:F2} €";
-
-                lblLuzValor.Text = $"({Numeros.FormatearTarifa(calculadora.LuzPorHora)} €/h)";
-                lblLuzTotal.Text = $"{resultado.CostoLuz:F2} €";
-
-                lblMantenimientoValor.Text = $"({Numeros.FormatearTarifa(calculadora.MantenimientoPorHora)} €/h)";
-                lblMantenimientoTotal.Text = $"{resultado.CostoMantenimiento:F2} €";
-
-                lblFilamentoValor.Text = $"({Numeros.FormatearTarifa(calculadora.FilamentoPorGramo)} €/g)";
-                lblFilamentoTotal.Text = $"{resultado.CostoFilamento:F2} €";
-
-                // Coste Total (bruto de toda la impresión)
-                lblCostoTotal.Text = $"{resultado.CostoTotal:F2} €";
-
-                // Coste por Pieza (coste total dividido por cantidad de piezas)
-                decimal costoPorPieza = resultado.CostoTotal / cantidadPiezas;
-                lblCostoPorPieza.Text = $"{costoPorPieza:F2} €";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error al calcular: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
 
         private void BtnConfiguracion_Click(object sender, EventArgs e)
         {
