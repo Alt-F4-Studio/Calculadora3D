@@ -11,6 +11,7 @@ El proyecto está en la subcarpeta `Calculadora3D/`:
 - `GestorConfiguracion.cs`: carga y guarda `config.json` en `%AppData%\Altf4-Studio\Calculadora3D\` (las apps de Altf4-Studio guardan sus datos en `%AppData%\Altf4-Studio\<App>\`). Si no existe, lo migra desde la carpeta del `.exe`.
 - `Numeros.cs`: lectura de decimales y formato de tarifas.
 - `Form1.cs` y `Form1.Designer.cs`: ventana principal. El cálculo está en `Form1.cs` y se actualiza mientras se escribe.
+- `Recursos/`: logo de ALT-F4 Studio (`logo.ico`: icono del programa; no se muestra dentro de la ventana).
 - `FormConfiguracion.cs`: ventana de tarifas, con la interfaz creada a mano en el mismo archivo.
 
 ## Compilar

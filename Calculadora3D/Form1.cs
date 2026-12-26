@@ -7,6 +7,7 @@ namespace Calculadora3D
         public Form1()
         {
             InitializeComponent();
+            PonerIcono();
             calculadora = GestorConfiguracion.CargarConfiguracion();
             MostrarTarifas();
             LimpiarResultados();
@@ -23,6 +24,13 @@ namespace Calculadora3D
             calculadora = nuevaCalculadora;
             MostrarTarifas();
             Calcular(mostrarErrores: false);
+        }
+
+        // Icono de ALT-F4 Studio en la ventana y la barra de tareas.
+        private void PonerIcono()
+        {
+            using var icono = typeof(Form1).Assembly.GetManifestResourceStream("logo.ico")!;
+            Icon = new Icon(icono);
         }
 
         private void BtnCalcular_Click(object? sender, EventArgs e) => Calcular(mostrarErrores: true);
