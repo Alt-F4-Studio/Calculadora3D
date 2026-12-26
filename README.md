@@ -15,6 +15,17 @@
 
 ## 📝 Historial de Cambios (Changelog)
 
+### ✨ [v0.0.3] - Cálculo en vivo y mejoras
+* **Novedades:**
+  * Cálculo automático mientras se escribe y al pulsar **Enter**.
+  * La configuración se guarda en `%AppData%\Altf4-Studio\Calculadora3D`, así no se pierde al mover o reemplazar la app.
+  * Icono de ALT-F4 Studio.
+* **Correcciones:**
+  * Los decimales se pueden escribir con coma o con punto.
+  * Las tarifas con tres decimales (0,018) ya no se redondean.
+  * Las tarifas guardadas se muestran desde que se abre la app.
+  * Los campos arrancan vacíos y se rechazan los valores negativos.
+
 ### 🚀 [v0.0.2] - Multi-Pieza y Cálculo por Lotes
 * **Novedades:**
   * Añadida la función para indicar la **cantidad de piezas** impresas en la misma placa.
@@ -33,7 +44,7 @@
 ## 🚀 Requisitos e Instalación
 
 1. Descarga y extrae el archivo `.zip` de la última *Release*.
-2. Ejecuta directamente `Calculadora3D.exe` (no requiere instalación previa).
+2. Ejecuta directamente `Calculadora3D.exe` (no requiere instalación previa, pero sí tener [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)).
 
 ---
 
